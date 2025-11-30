@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Batalks • Sign in / Sign up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body" data-page="auth">
+  <div class="auth-shell">
+    <div class="auth-window-bar">
+      <div class="dots">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="url-bar">
+        login.batalks.com
+      </div>
+      <div class="lock-icon">🔒</div>
+    </div>
+
+    <div class="auth-layout">
+      <!-- Left gradient side -->
+      <div class="auth-left">
+        <div class="auth-left-inner">
+          <div class="auth-logo-block">
+            <div class="logo-circle big">B</div>
+            <div>
+              <h1 class="auth-brand-title">Batalks</h1>
+              <p class="auth-brand-sub">Modern HR & People platform</p>
+            </div>
+          </div>
+          <p class="auth-left-text">
+            Track time, leave and performance in one simple dashboard.
+            Create your account in seconds and get started.
+          </p>
+          <ul class="auth-left-points">
+            <li>Secure employee profiles</li>
+            <li>Smart time-off management</li>
+            <li>Real-time productivity insights</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right form side -->
+      <div class="auth-right">
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Login</button>
+            <button class="auth-tab" data-tab="signup">Sign Up</button>
+          </div>
+
+          <!-- LOGIN -->
+          <form id="loginForm" class="auth-form" autocomplete="off">
+            <h2 class="auth-title">Welcome back 👋</h2>
+            <p class="auth-subtitle">
+              Enter your credentials to open your Batalks workspace.
+            </p>
+
+            <label>
+              <span>Username</span>
+              <input
+                type="text"
+                id="loginUsername"
+                placeholder="your.username"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Your password"
+                required
+              />
+            </label>
+
+            <div id="loginError" class="alert alert-error" style="display:none;"></div>
+
+            <button type="submit" class="btn-primary auth-btn">Login</button>
+
+            <div class="auth-extra">
+              <a href="#" class="link-muted">Forgot password?</a>
+            </div>
+          </form>
+
+          <!-- SIGNUP -->
+          <form id="signupForm" class="auth-form" autocomplete="off" style="display:none;">
+            <h2 class="auth-title">Create a new account ✨</h2>
+            <p class="auth-subtitle">
+              Use a strong username and password to keep your data safe.
+            </p>
+
+            <label>
+              <span>Full Name</span>
+              <input
+                type="text"
+                id="signupFullName"
+                placeholder="Ravi Teja"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Username</span>
+              <input
+                type="text"
+                id="signupUsername"
+                placeholder="ravi.teja"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input
+                type="password"
+                id="signupPassword"
+                placeholder="Strong password"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Confirm Password</span>
+              <input
+                type="password"
+                id="signupConfirm"
+                placeholder="Re-enter password"
+                required
+              />
+            </label>
+
+            <div class="password-hints">
+              <p>Password must contain:</p>
+              <ul>
+                <li>At least 8 characters</li>
+                <li>One uppercase letter (A-Z)</li>
+                <li>One lowercase letter (a-z)</li>
+                <li>One number (0-9)</li>
+                <li>One special symbol (@, #, $, !, …)</li>
+              </ul>
+            </div>
+
+            <div id="signupError" class="alert alert-error" style="display:none;"></div>
+
+            <button type="submit" class="btn-primary auth-btn">
+              Sign Up & Go to Dashboard
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    © 2025 Batalks • HR & People — Built for demos. <a href="#">Privacy</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Batalks • Employee Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+  <div class="app-frame">
+    <!-- Browser-style bar -->
+    <div class="browser-bar">
+      <div class="dots">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="url-bar">
+      </div>
+      <div class="browser-right">
+        <div class="search-mini">🔍</div>
+      </div>
+    </div>
+
+    <!-- Main app shell -->
+    <div class="app-shell light-shell">
+      <!-- Sidebar nav -->
+      <aside class="side-nav">
+        <div class="side-logo-row">
+          <div class="side-logo">Batalks</div>
+        </div>
+
+        <nav class="side-menu">
+          <button class="side-item active" data-section="directory">
+            <span>👥</span>
+            <span>Directory</span>
+          </button>
+          <button class="side-item" data-section="calendar">
+            <span>📅</span>
+            <span>Calendar</span>
+          </button>
+          <button class="side-item" data-section="tasks">
+            <span>✅</span>
+            <span>Tasks & Reports</span>
+          </button>
+          <button class="side-item" data-section="time">
+            <span>⏱</span>
+            <span>Time</span>
+          </button>
+          <button class="side-item" data-section="performance">
+            <span>⭐</span>
+            <span>Performance</span>
+          </button>
+          <button class="side-item" data-section="settings">
+            <span>⚙️</span>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Content -->
+      <div class="content-shell">
+        <!-- Top header -->
+        <header class="top-header">
+          <div class="top-center">
+            <div class="top-search">
+              <span>🔍</span>
+              <input type="text" placeholder="Search employees, teams, documents,projects" />
+            </div>
+          </div>
+          <div class="top-right">
+            <button class="top-icon">🔔</button>
+            <div class="top-user" id="topUserArea">
+              <div class="top-avatar" id="topbarInitials">RT</div>
+              <div class="top-user-text">
+                <span id="topbarName">Ravi Teja</span>
+                <span class="top-role" id="topbarRole">Engineer</span>
+              </div>
+            </div>
+            <button id="logoutBtn" class="top-logout">Logout</button>
+          </div>
+        </header>
+
+        <!-- Profile header (always visible) -->
+        <section class="profile-header">
+          <div class="cover-gradient"></div>
+          <div class="profile-header-inner">
+            <div class="profile-main">
+              <div class="profile-photo">
+                <span id="profileInitials">RT</span>
+              </div>
+              <div class="profile-text">
+                <h2 id="profileName">Teja</h2>
+                <div class="profile-tags">
+                  <span id="profilePosition"> Engineer</span>
+                  <span>My company • Hyderabad</span>
+                  <span class="tag-pill" id="profileTagPill">Engineer</span>
+                </div>
+              </div>
+            </div>
+            <div class="profile-nav-buttons">
+              <button class="nav-round">Previous</button>
+              <button class="nav-round">Next</button>
+            </div>
+          </div>
+          
+        <!-- MAIN AREA: sections switch here -->
+        <main class="sections-wrapper">
+          <!-- DIRECTORY SECTION (default) -->
+          <section id="section-directory" class="page-section active">
+            <section class="main-grid">
+              <!-- Left side -->
+              <div class="main-left">
+                <!-- Time off summary -->
+                <div class="cards-row">
+                  <div class="info-card">
+                    <div class="info-card-header">
+                      <span>Annual Leave</span>
+                      <button class="dots-btn">⋯</button>
+                    </div>
+                    <p class="info-value" id="annualAvailable">24.0 days</p>
+                    <p class="info-label">Available</p>
+                    <button class="small-ghost-btn">Record time off</button>
+                  </div>
+
+                  <div class="info-card">
+                    <div class="info-card-header">
+                      <span>Sick Leave</span>
+                      <button class="dots-btn">⋯</button>
+                    </div>
+                    <p class="info-value" id="sickAvailable">10.0 days</p>
+                    <p class="info-label">Available</p>
+                    <button class="small-ghost-btn">Record time off</button>
+                  </div>
+
+                  <div class="info-card">
+                    <div class="info-card-header">
+                      <span>Without Pay</span>
+                      <button class="dots-btn">⋯</button>
+                    </div>
+                    <p class="info-value" id="unpaidUsed">0.0 days</p>
+                    <p class="info-label">Used</p>
+                    <button class="small-ghost-btn">Record time off</button>
+                  </div>
+                </div>
+
+                <!-- Requests -->
+                <div class="card-panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3>Requests</h3>
+                      <span class="panel-sub">Displaying 1–3 of 3 in total</span>
+                    </div>
+                    <select class="panel-filter">
+                      <option>All</option>
+                      <option>Approved</option>
+                      <option>Pending</option>
+                    </select>
+                  </div>
+
+                  <div class="table-wrapper">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Leave type</th>
+                          <th>From – To</th>
+                          <th>Amount</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="requestsBody">
+                        <tr>
+                          <td>Annual Leave</td>
+                          <td>01 Jan 2026 – 03 Jan 2026</td>
+                          <td>3.0 days</td>
+                          <td><span class="tag-approved">Approved</span></td>
+                        </tr>
+                        <tr>
+                          <td>Sick Leave</td>
+                          <td>15 Feb 2026 – 15 Feb 2026</td>
+                          <td>1.0 day</td>
+                          <td><span class="tag-approved">Approved</span></td>
+                        </tr>
+                        <tr>
+                          <td>Annual Leave</td>
+                          <td>10 Mar 2026 – 12 Mar 2026</td>
+                          <td>3.0 days</td>
+                          <td><span class="tag-pending">Pending</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Background & Education -->
+                <div class="cards-row two-col">
+                  <div class="card-panel">
+                    <div class="panel-header">
+                      <div>
+                        <h3>Background Verification</h3>
+                        <span class="panel-sub">Status: Completed</span>
+                      </div>
+                    </div>
+                    <div class="detail-list">
+                      <p><span>Verification ID</span><strong>BGV-2024-0876</strong></p>
+                      <p><span>Agency</span><strong>SecureVerify Pvt. Ltd</strong></p>
+                      <p><span>Criminal Check</span><strong>Clear</strong></p>
+                      <p><span>Employment Check</span><strong>Verified ✅</strong></p>
+                      <p><span>Last updated</span><strong>12 Nov 2024</strong></p>
+                    </div>
+                  </div>
+
+                  <div class="card-panel">
+                    <div class="panel-header">
+                      <div>
+                        <h3>Education Background</h3>
+                        <span class="panel-sub">Highest qualification</span>
+                      </div>
+                    </div>
+                    <div class="detail-list">
+                      <p><span>Degree</span><strong>B.Tech – CSE</strong></p>
+                      <p><span>College</span><strong>RGM COLLEGE </strong></p>
+                      <p><span>Graduated</span><strong>2025</strong></p>
+                      <p><span>CGPA</span><strong>7.8 / 10</strong></p>
+                      <p><span>Verification</span><strong>Verified</strong></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right side -->
+              <aside class="main-right">
+                <div class="card-panel">
+                  <h3>Contact</h3>
+                  <div class="detail-list">
+                    <p><span>Work email</span><strong id="contactEmail">nimitha3@gmil.com</strong></p>
+                    <p><span>Manager</span><strong>Nimitha Rudraraju</strong></p>
+                    <p><span>Phone</span><strong>+91-98765-43210</strong></p>
+                  </div>
+                </div>
+
+                <div class="card-panel">
+                  <h3>Job details</h3>
+                  <div class="detail-list">
+                    <p><span>Hired on</span><strong>November 01, 2025</strong></p>
+                    <p><span>Employment type</span><strong>Full-Time</strong></p>
+                    <p><span>Position</span><strong id="detailPosition">Junior Software Engineer</strong></p>
+                    <p><span>Department</span><strong id="detailDepartment">Engineering</strong></p>
+                    <p><span>Location</span><strong>Hyderabad</strong></p>
+                    <p><span>Employee ID</span><strong id="detailEmpId">BTK-0013</strong></p>
+                  </div>
+                </div>
+              </aside>
+            </section>
+          </section>
+
+          <!-- CALENDAR SECTION -->
+          <section id="section-calendar" class="page-section">
+            <section class="main-grid single-column">
+              <div class="card-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>My Calendar</h3>
+                    <span class="panel-sub" id="calendarLabel">
+                      This month overview
+                    </span>
+                  </div>
+                  <div class="calendar-controls">
+                    <button id="prevMonthBtn">‹</button>
+                    <button id="todayBtn">Today</button>
+                    <button id="nextMonthBtn">›</button>
+                  </div>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+                  <!-- built by JS -->
+                </div>
+
+                <div class="calendar-legend">
+                  <span class="legend-dot legend-work"></span> Workday
+                  <span class="legend-dot legend-leave"></span> Weekend
+                  <span class="legend-dot legend-today"></span> Today
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <!-- TASKS / WORK REPORTS SECTION -->
+          <section id="section-tasks" class="page-section">
+            <section class="main-grid single-column">
+              <div class="cards-row two-col">
+                <!-- Work report card -->
+                <div class="card-panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3>Work Reports</h3>
+                      <span class="panel-sub">This week summary</span>
+                    </div>
+                  </div>
+                  <div class="table-wrapper">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Day</th>
+                          <th>Project</th>
+                          <th>Tasks completed</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Mon</td>
+                          <td>Admin Orbit UI</td>
+                          <td>3</td>
+                          <td><span class="tag-approved">Done</span></td>
+                        </tr>
+                        <tr>
+                          <td>Tue</td>
+                          <td>Payment Module</td>
+                          <td>2</td>
+                          <td><span class="tag-approved">Done</span></td>
+                        </tr>
+                        <tr>
+                          <td>Wed</td>
+                          <td>Bug Fixes</td>
+                          <td>4</td>
+                          <td><span class="tag-pending">In progress</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Hourly report card -->
+                <div class="card-panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3>Hourly Report</h3>
+                      <span class="panel-sub">Today’s hours</span>
+                    </div>
+                  </div>
+                  <div class="table-wrapper">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Time slot</th>
+                          <th>Activity</th>
+                          <th>Hours</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>09:00 – 11:00</td>
+                          <td>Feature development</td>
+                          <td>2.0</td>
+                        </tr>
+                        <tr>
+                          <td>11:00 – 12:30</td>
+                          <td>Team meeting</td>
+                          <td>1.5</td>
+                        </tr>
+                        <tr>
+                          <td>13:30 – 17:30</td>
+                          <td>Bug fixing & review</td>
+                          <td>4.0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Simple tasks list -->
+              <div class="card-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>My Tasks</h3>
+                    <span class="panel-sub">Quick view</span>
+                  </div>
+                </div>
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Task</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Update login page design</td>
+                        <td>High</td>
+                        <td><span class="tag-approved">Done</span></td>
+                      </tr>
+                      <tr>
+                        <td>Integrate Admin Orbit dashboard</td>
+                        <td>High</td>
+                        <td><span class="tag-pending">In progress</span></td>
+                      </tr>
+                      <tr>
+                        <td>Prepare weekly work report</td>
+                        <td>Normal</td>
+                        <td><span class="tag-pending">Pending</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <!-- TIME SECTION -->
+          <section id="section-time" class="page-section">
+            <section class="main-grid single-column">
+              <div class="cards-row two-col">
+                <div class="card-panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3>Today’s Time</h3>
+                      <span class="panel-sub">Live attendance snapshot</span>
+                    </div>
+                  </div>
+                  <div class="detail-list">
+                    <p><span>Check-in</span><strong>10:00 AM</strong></p>
+                    <p><span>Check-out</span><strong>05:00 PM</strong></p>
+                    <p><span>Total worked</span><strong>7h 00m</strong></p>
+                    <p><span>Break</span><strong>40m</strong></p>
+                    <p><span>Status</span><strong>Active</strong></p>
+                  </div>
+                </div>
+
+                <div class="card-panel">
+                  <div class="panel-header">
+                    <div>
+                      <h3>Weekly Time Summary</h3>
+                      <span class="panel-sub">Hours logged</span>
+                    </div>
+                  </div>
+                  <div class="table-wrapper">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Day</th>
+                          <th>Hours</th>
+                          <th>Overtime</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Mon</td>
+                          <td>8.0</td>
+                          <td>0.5</td>
+                        </tr>
+                        <tr>
+                          <td>Tue</td>
+                          <td>7.5</td>
+                          <td>0.0</td>
+                        </tr>
+                        <tr>
+                          <td>Wed</td>
+                          <td>8.5</td>
+                          <td>1.0</td>
+                        </tr>
+                        <tr>
+                          <td>Thu</td>
+                          <td>7.0</td>
+                          <td>0.0</td>
+                        </tr>
+                        <tr>
+                          <td>Fri</td>
+                          <td>6.5</td>
+                          <td>0.0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <!-- PERFORMANCE SECTION -->
+          <section id="section-performance" class="page-section">
+            <section class="main-grid single-column">
+              <div class="card-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Performance Overview</h3>
+                    <span class="panel-sub">Quarterly rating trend</span>
+                  </div>
+                </div>
+
+                <div class="perf-bars">
+                  <div class="perf-row">
+                    <span class="perf-label">Q1</span>
+                    <div class="perf-bar">
+                      <div class="perf-fill" style="width: 70%"></div>
+                    </div>
+                    <span class="perf-score">3.5 / 5</span>
+                  </div>
+                  <div class="perf-row">
+                    <span class="perf-label">Q2</span>
+                    <div class="perf-bar">
+                      <div class="perf-fill" style="width: 80%"></div>
+                    </div>
+                    <span class="perf-score">4.0 / 5</span>
+                  </div>
+                  <div class="perf-row">
+                    <span class="perf-label">Q3</span>
+                    <div class="perf-bar">
+                      <div class="perf-fill" style="width: 86%"></div>
+                    </div>
+                    <span class="perf-score">4.3 / 5</span>
+                  </div>
+                  <div class="perf-row">
+                    <span class="perf-label">Q4</span>
+                    <div class="perf-bar">
+                      <div class="perf-fill" style="width: 90%"></div>
+                    </div>
+                    <span class="perf-score">4.5 / 5</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Objectives</h3>
+                    <span class="panel-sub">Key results for current quarter</span>
+                  </div>
+                </div>
+                <div class="table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Objective</th>
+                        <th>Progress</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Improve code quality score</td>
+                        <td>75%</td>
+                        <td><span class="tag-approved">On track</span></td>
+                      </tr>
+                      <tr>
+                        <td>Reduce bug backlog</td>
+                        <td>50%</td>
+                        <td><span class="tag-pending">In progress</span></td>
+                      </tr>
+                      <tr>
+                        <td>Mentor 2 junior devs</td>
+                        <td>40%</td>
+                        <td><span class="tag-pending">In progress</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <!-- SETTINGS SECTION -->
+          <section id="section-settings" class="page-section">
+            <section class="main-grid single-column">
+              <div class="card-panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Profile Settings</h3>
+                    <span class="panel-sub">Configure your workspace</span>
+                  </div>
+                </div>
+                <div class="settings-list">
+                  <div class="setting-row">
+                    <div>
+                      <strong>Email notifications</strong>
+                      <p>Get updates about approvals and tasks.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-row">
+                    <div>
+                      <strong>Dark mode</strong>
+                      <p>Use dark theme for this account.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-row">
+                    <div>
+                      <strong>Two-factor authentication</strong>
+                      <p>Extra security during login.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="setting-row">
+                    <div>
+                      <strong>Show working hours</strong>
+                      <p>Display current work time on header.</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" checked />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+  <footer class="site-footer">
+    © 2025 Batalks • HR Management • <a href="#">Terms</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
